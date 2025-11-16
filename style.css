@@ -1,0 +1,128 @@
+:root {
+  --bg: #f7f7fb;
+  --primary: #1c4dff;
+  --accent: #ff5c8d;
+  --text: #1d1d29;
+  --grid: #d6d7e0;
+  --win: #b4f0a7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 20% 20%, #fff 0, #f1f2f9 35%, #e8ebf7 70%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.game {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(29, 29, 41, 0.15);
+  padding: 2.5rem 2.25rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.status {
+  margin-bottom: 1.6rem;
+  color: #4a4b57;
+  font-size: 1.05rem;
+}
+
+.status span {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border: 2px solid var(--grid);
+  border-radius: 12px;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.cell:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(28, 77, 255, 0.1);
+}
+
+.cell.taken {
+  cursor: not-allowed;
+  color: var(--accent);
+}
+
+.cell.win {
+  background: var(--win);
+  border-color: #5cb85c;
+  box-shadow: 0 10px 25px rgba(92, 184, 92, 0.25);
+}
+
+.reset {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.reset:hover {
+  background: #1438c0;
+  box-shadow: 0 10px 24px rgba(28, 77, 255, 0.25);
+}
+
+.reset:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 480px) {
+  .game {
+    padding: 1.75rem 1.4rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .cell {
+    font-size: 2.2rem;
+  }
+}
